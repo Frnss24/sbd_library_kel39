@@ -1,0 +1,100 @@
+RINGKASAN PEKERJAAN - SMART LIBRARY API (Kelompok 39)
+Tanggal: 18 April 2026
+
+1) Inisialisasi Proyek
+- Menyiapkan struktur project Node.js + Express.
+- Mengatur script npm:
+  - start: node src/index.js
+  - dev: nodemon src/index.js
+- Menginstal dependency utama:
+  - express, pg, dotenv
+- Menginstal dev dependency:
+  - nodemon
+
+2) Penyusunan Struktur Folder
+- Membuat struktur folder dan file sesuai kebutuhan praktikum:
+  - src/config
+  - src/controllers
+  - src/models
+  - src/routes
+  - src/index.js
+  - .env, .gitignore, vercel.json
+
+3) Konfigurasi Environment & Database
+- Mengisi file .env dengan:
+  - DATABASE_URL (Neon PostgreSQL)
+  - PORT=3000
+- Membuat konfigurasi koneksi database di src/config/db.js menggunakan pg Pool + dotenv.
+- Menambahkan SSL config untuk koneksi cloud database.
+
+4) Implementasi Model Layer (Database Access)
+- Menambahkan model:
+  - authorModel.js
+  - categoryModel.js
+  - memberModel.js
+  - bookModel.js
+  - loanModel.js
+- Fitur penting model:
+  - Query CRUD dasar (insert, select, delete).
+  - JOIN pada data buku (author + category).
+  - Transaksi peminjaman di LoanModel (BEGIN/COMMIT/ROLLBACK).
+  - Pengurangan stok buku otomatis saat peminjaman berhasil.
+
+5) Implementasi Controller Layer
+- Menambahkan controller:
+  - authorController.js
+  - categoryController.js
+  - memberController.js
+  - bookController.js
+  - loanController.js
+- Controller menangani request, memanggil model, dan mengembalikan response JSON.
+
+6) Implementasi Routes
+- Menambahkan routing endpoint:
+  - /api/authors
+  - /api/categories
+  - /api/members
+  - /api/books
+  - /api/loans
+- Melakukan wiring semua route di src/index.js.
+- Root endpoint / menampilkan: Smart Library API is Running...
+
+7) Konfigurasi Deployment
+- Menambahkan .gitignore:
+  - .env
+  - /node_modules
+- Menambahkan konfigurasi Vercel di vercel.json.
+
+8) Pengujian API Lokal (Berhasil)
+- POST /api/authors: berhasil (201) dan menghasilkan UUID author.
+- POST /api/categories: berhasil (201) dan menghasilkan UUID category.
+- POST /api/members: berhasil (201) dan menghasilkan UUID member.
+- POST /api/books: berhasil (201) dan menghasilkan UUID book.
+- POST /api/loans: berhasil (201) dan menghasilkan UUID loan.
+- GET /api/books: validasi stok berhasil:
+  - total_copies tetap 5
+  - available_copies berkurang dari 5 menjadi 4 setelah 1 peminjaman.
+
+8.1) UUID Hasil Pengujian yang Didapat
+- UUID Author   : 7e74cd6b-2e6c-4f57-899b-87a1ff887272
+- UUID Category : 672b9740-8a60-4d9b-8b44-85b68b62f633
+- UUID Member   : a1406936-4324-4837-9289-5dea7fe59cf8
+- UUID Book     : f33cb0ab-96ae-4a39-ab84-683df120058f
+- UUID Loan     : 2334adc0-4802-4fd9-acc3-a728a4960b15
+
+9) GitHub & Deployment Vercel (Berhasil)
+- Inisialisasi git repository lokal.
+- Commit awal project berhasil dibuat.
+- Push ke GitHub berhasil:
+  - https://github.com/Frnss24/sbd_library_kel39.git
+- Deploy Vercel berhasil dan URL publik aktif:
+  - https://sbd-library-kel39.vercel.app/
+
+10) Kesimpulan
+- Percobaan 1 (API local development + testing) berhasil.
+- Percobaan 2 (deployment ke Vercel) berhasil.
+- Semua endpoint utama dapat diakses dan alur bisnis peminjaman berjalan sesuai ekspektasi.
+
+Catatan Keamanan
+- File .env tidak dipush ke repository.
+- Disarankan melakukan rotate/reset password DATABASE_URL setelah praktikum selesai (karena credential sempat dipakai selama sesi pengujian).
